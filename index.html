@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CREX Academy — Cricket Coaching, Elevated</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    /* ── RESET & VARIABLES ───────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --y: #FFCB00;
+      --y-hover: #FFD93D;
+      --bk: #080808;
+      --bk2: #111111;
+      --bk3: #1a1a1a;
+      --wh: #F5F3EE;
+      --gray: #888;
+      --light: #EBEBEB;
+      --fd: 'Oswald', sans-serif;
+      --fb: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--fb);
+      background: var(--wh);
+      color: var(--bk);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── SCROLLBAR ───────────────────────────────────── */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--bk); }
+    ::-webkit-scrollbar-thumb { background: var(--y); }
+
+    /* ── KEYFRAMES ───────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    /* ── NAVIGATION ──────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 52px;
+      height: 74px;
+      transition: background 0.4s ease, border-color 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.scrolled {
+      background: var(--bk);
+      border-bottom-color: #1f1f1f;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-family: var(--fd);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--y);
+    }
+
+    .nav-logo span {
+      color: white;
+      font-weight: 300;
+      letter-spacing: 4px;
+    }
+
+    .nav-logo::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      background: var(--y);
+      border-radius: 50%;
+      margin-right: 10px;
+      animation: pulse-dot 2s infinite;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--fd);
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0; right: 0;
+      height: 1px;
+      background: var(--y);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .nav-links a:hover { color: white; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      font-family: var(--fd);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--y);
+      color: var(--bk);
+      padding: 11px 28px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--y-hover); transform: translateY(-1px); }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 720px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1540747913346-19212a729e36?w=1920&q=85');
+      background-size: cover;
+      background-position: center 20%;
+      transform: scale(1.06);
+      transition: transform 9s ease;
+      will-change: transform;
+    }
+
+    .hero-bg.loaded { transform: scale(1); }
+
+    /* Dramatic gradient: top-left stays visible, bottom goes full black */
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(8,8,8,0.45) 0%, rgba(8,8,8,0.05) 25%, rgba(8,8,8,0.55) 60%, rgba(8,8,8,0.98) 100%),
+        linear-gradient(to right, rgba(8,8,8,0.7) 0%, transparent 60%);
+    }
+
+    /* Yellow diagonal accent */
+    .hero-accent-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 5px;
+      height: 55%;
+      background: var(--y);
+      transform-origin: bottom;
+      animation: fadeIn 0.6s 1.4s both;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 72px 88px;
+      max-width: 1440px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s both;
+    }
+
+    .hero-tag-line {
+      width: 44px;
+      height: 1.5px;
+      background: var(--y);
+    }
+
+    .hero-tag span {
+      font-family: var(--fd);
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--y);
+    }
+
+    .hero-headline {
+      font-family: var(--fd);
+      font-size: clamp(76px, 11vw, 148px);
+      font-weight: 700;
+      line-height: 0.88;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s both;
+    }
+
+    .hero-headline em {
+      font-style: normal;
+      color: var(--y);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-headline em::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 0; right: 0;
+      height: 4px;
+      background: var(--y);
+      opacity: 0.4;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.65);
+      max-width: 480px;
+      font-weight: 300;
+      margin-bottom: 44px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.85s both;
+    }
+
+    .hero-btns {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.05s both;
+    }
+
+    .btn-y {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--fd);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--y);
+      color: var(--bk);
+      padding: 17px 40px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-y:hover { background: var(--y-hover); transform: translateY(-2px); }
+    .btn-y svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--fd);
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover { color: white; border-color: white; }
+
+    /* Hero panel stats — anchored bottom right */
+    .hero-stats {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      z-index: 3;
+      background: var(--y);
+      display: flex;
+      gap: 0;
+      opacity: 0;
+      animation: fadeIn 0.8s 1.3s both;
+    }
+
+    .hero-stat {
+      padding: 22px 36px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-stat + .hero-stat::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 20%; bottom: 20%;
+      width: 1px;
+      background: rgba(0,0,0,0.15);
+    }
+
+    .hstat-num {
+      font-family: var(--fd);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--bk);
+      line-height: 1;
+      display: block;
+    }
+
+    .hstat-lbl {
+      font-family: var(--fd);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.55);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ── MARQUEE STRIP ───────────────────────────────── */
+    .marquee-strip {
+      background: var(--bk);
+      border-top: 1px solid #1f1f1f;
+      border-bottom: 1px solid #1f1f1f;
+      padding: 16px 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 40px;
+      white-space: nowrap;
+    }
+
+    .marquee-item span {
+      font-family: var(--fd);
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .marquee-item .dot {
+      width: 5px;
+      height: 5px;
+      background: var(--y);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── SECTION COMMONS ──────────────────────────────── */
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-pip {
+      width: 7px;
+      height: 7px;
+      background: var(--y);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .eyebrow-pip.dark { background: var(--bk); }
+    .eyebrow-pip.mid { background: rgba(0,0,0,0.25); }
+
+    .eyebrow-txt {
+      font-family: var(--fd);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--y);
+    }
+
+    .eyebrow-txt.dark { color: var(--bk); }
+    .eyebrow-txt.mid  { color: rgba(0,0,0,0.45); }
+
+    .sec-title {
+      font-family: var(--fd);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -1px;
+    }
+
+    .sec-title.wh { color: white; }
+    .sec-title.bk { color: var(--bk); }
+
+    .sh-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 56px;
+    }
+
+    .sh-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 300px;
+      text-align: right;
+    }
+
+    .sh-desc.wh { color: rgba(255,255,255,0.4); }
+    .sh-desc.bk { color: var(--gray); text-align: left; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(44px);
+      transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+    }
+
+    .reveal.vis { opacity: 1; transform: none; }
+
+    /* ── JOURNEY SECTION ──────────────────────────────── */
+    .journey-sec {
+      background: var(--bk);
+      padding: 108px 52px 80px;
+    }
+
+    .levels-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .lv-card {
+      background: #111;
+      padding: 40px 30px 34px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border-top: 2px solid #222;
+      transition: background 0.3s;
+      user-select: none;
+    }
+
+    .lv-card.active { border-top-color: var(--y); background: #141414; }
+    .lv-card:hover:not(.active) { background: #131313; }
+
+    /* Hover fill bar */
+    .lv-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--y);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s cubic-bezier(.16,1,.3,1);
+    }
+
+    .lv-card:not(.active):hover::after { transform: scaleX(1); }
+
+    .lv-num {
+      font-family: var(--fd);
+      font-size: 88px;
+      font-weight: 700;
+      color: #1c1c1c;
+      line-height: 1;
+      margin-bottom: 18px;
+      transition: color 0.3s;
+    }
+
+    .lv-card.active .lv-num,
+    .lv-card:hover .lv-num { color: rgba(255, 203, 0, 0.18); }
+
+    .lv-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #202020;
+      padding: 5px 12px;
+      margin-bottom: 18px;
+      border: 1px solid #2a2a2a;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .lv-card.active .lv-chip {
+      background: var(--y);
+      border-color: var(--y);
+    }
+
+    .lv-chip-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      flex-shrink: 0;
+    }
+
+    .lv-card.active .lv-chip-dot { background: var(--bk); }
+
+    .lv-chip span {
+      font-family: var(--fd);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .lv-card.active .lv-chip span { color: var(--bk); font-weight: 600; }
+
+    .lv-icon {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .lv-name {
+      font-family: var(--fd);
+      font-size: 30px;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .lv-desc {
+      font-size: 13px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 28px;
+    }
+
+    .lv-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #222;
+    }
+
+    .lv-meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lv-meta-val {
+      font-family: var(--fd);
+      font-size: 22px;
+      font-weight: 600;
+      color: white;
+      line-height: 1;
+    }
+
+    .lv-meta-key {
+      font-family: var(--fd);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+      margin-top: 4px;
+    }
+
+    .lv-lock {
+      margin-left: auto;
+      font-size: 18px;
+      opacity: 0.2;
+    }
+
+    .lv-card.active .lv-lock { opacity: 0; }
+
+    /* Journey path connector */
+    .lv-connector {
+      display: none;
+    }
+
+    /* ── COACHES SECTION ──────────────────────────────── */
+    .coaches-sec {
+      background: var(--wh);
+      padding: 108px 52px;
+    }
+
+    .coaches-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 52px;
+    }
+
+    .coach-card {
+      background: white;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .coach-img {
+      position: relative;
+      height: 340px;
+      overflow: hidden;
+      background: #ddd;
+    }
+
+    .coach-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      filter: grayscale(40%);
+      transition: filter 0.5s, transform 0.6s cubic-bezier(.16,1,.3,1);
+    }
+
+    .coach-card:hover .coach-img img {
+      filter: grayscale(0%);
+      transform: scale(1.06);
+    }
+
+    .coach-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.7) 0%, transparent 50%);
+    }
+
+    .coach-country {
+      position: absolute;
+      top: 18px; right: 18px;
+      background: var(--y);
+      font-family: var(--fd);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--bk);
+      padding: 5px 12px;
+    }
+
+    .coach-xp {
+      position: absolute;
+      bottom: 18px; left: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .coach-xp-dot {
+      width: 6px; height: 6px;
+      background: var(--y);
+      border-radius: 50%;
+    }
+
+    .coach-xp span {
+      font-family: var(--fd);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+    }
+
+    .coach-body {
+      padding: 22px 24px;
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    .coach-card:hover .coach-body { border-color: var(--y); }
+
+    .coach-name {
+      font-family: var(--fd);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--bk);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 5px;
+    }
+
+    .coach-role {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    .coach-role strong {
+      color: var(--bk);
+      font-weight: 500;
+    }
+
+    /* ── DISCIPLINES ──────────────────────────────────── */
+    .disciplines-sec {
+      background: white;
+      padding: 108px 52px;
+    }
+
+    .disc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 56px;
+    }
+
+    .disc-card {
+      position: relative;
+      height: 480px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .disc-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.7s cubic-bezier(.16,1,.3,1);
+      filter: brightness(0.55);
+    }
+
+    .disc-card:hover .disc-bg {
+      transform: scale(1.1);
+      filter: brightness(0.35);
+    }
+
+    .disc-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.3) 50%, transparent 100%);
+    }
+
+    .disc-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 30px;
+    }
+
+    .disc-icon-box {
+      width: 50px; height: 50px;
+      background: var(--y);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .disc-name {
+      font-family: var(--fd);
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    .disc-count {
+      font-family: var(--fd);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+    }
+
+    .disc-arrow {
+      position: absolute;
+      top: 22px; right: 22px;
+      width: 38px; height: 38px;
+      border: 1px solid rgba(255,255,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      opacity: 0;
+      transform: translate(6px, -6px);
+      transition: opacity 0.35s, transform 0.35s;
+    }
+
+    .disc-card:hover .disc-arrow {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    /* ── HOW IT WORKS ─────────────────────────────────── */
+    .hiw-sec {
+      background: var(--y);
+      padding: 108px 52px;
+    }
+
+    .hiw-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 64px;
+      border-left: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .hiw-step {
+      padding: 0 48px 0 0;
+      margin-left: 48px;
+      border-right: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .hiw-num {
+      font-family: var(--fd);
+      font-size: 96px;
+      font-weight: 700;
+      color: rgba(0,0,0,0.08);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .hiw-icon {
+      width: 48px; height: 48px;
+      background: var(--bk);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .hiw-title {
+      font-family: var(--fd);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--bk);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .hiw-body {
+      font-size: 14px;
+      line-height: 1.85;
+      color: rgba(0,0,0,0.6);
+      max-width: 300px;
+    }
+
+    /* ── SOCIAL PROOF STRIP ───────────────────────────── */
+    .proof-strip {
+      background: white;
+      padding: 72px 52px;
+      border-top: 1px solid var(--light);
+      border-bottom: 1px solid var(--light);
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .proof-item {
+      padding: 32px 36px;
+      border-right: 1px solid var(--light);
+    }
+
+    .proof-item:last-child { border-right: none; }
+
+    .proof-val {
+      font-family: var(--fd);
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--bk);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .proof-val span { color: var(--y); }
+
+    .proof-lbl {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* ── CTA SECTION ──────────────────────────────────── */
+    .cta-sec {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .cta-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right,
+        rgba(8,8,8,0.95) 0%,
+        rgba(8,8,8,0.85) 50%,
+        rgba(8,8,8,0.5) 100%
+      );
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+      padding: 80px 72px;
+      max-width: 680px;
+    }
+
+    .cta-title {
+      font-family: var(--fd);
+      font-size: clamp(44px, 6.5vw, 88px);
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      line-height: 0.92;
+      letter-spacing: -1px;
+      margin-bottom: 28px;
+    }
+
+    .cta-title em {
+      font-style: normal;
+      color: var(--y);
+    }
+
+    .cta-body {
+      font-size: 15px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      margin-bottom: 44px;
+      font-weight: 300;
+      max-width: 440px;
+    }
+
+    .cta-btns {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .btn-wh {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--fd);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--bk);
+      background: white;
+      padding: 17px 40px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-wh:hover { background: var(--y); transform: translateY(-2px); }
+
+    .btn-bdr {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--fd);
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-bdr:hover { color: white; border-color: white; }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer {
+      background: #040404;
+      padding: 72px 52px 44px;
+    }
+
+    .ft-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 56px;
+      border-bottom: 1px solid #181818;
+      margin-bottom: 44px;
+    }
+
+    .ft-brand {}
+
+    .ft-logo {
+      font-family: var(--fd);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--y);
+      margin-bottom: 8px;
+    }
+
+    .ft-logo span { color: white; font-weight: 300; }
+
+    .ft-tagline {
+      font-size: 12px;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 1.5px;
+    }
+
+    .ft-nav-cols {
+      display: flex;
+      gap: 80px;
+    }
+
+    .ft-col h4 {
+      font-family: var(--fd);
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+      margin-bottom: 22px;
+    }
+
+    .ft-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ft-col ul a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      transition: color 0.2s;
+    }
+
+    .ft-col ul a:hover { color: var(--y); }
+
+    .ft-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ft-copy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.15);
+      letter-spacing: 0.5px;
+    }
+
+    .ft-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 38px; height: 38px;
+      border: 1px solid #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      font-size: 13px;
+    }
+
+    .social-btn:hover {
+      border-color: var(--y);
+      color: var(--bk);
+      background: var(--y);
+    }
+
+    /* ── MOBILE NAV MENU ─────────────────────────────── */
+    .nav-mobile-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-mobile-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: white;
+      transition: transform 0.3s;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .levels-row { grid-template-columns: repeat(2, 1fr); }
+      .disc-grid   { grid-template-columns: repeat(2, 1fr); }
+      .coaches-grid { grid-template-columns: repeat(2, 1fr); }
+      .proof-grid  { grid-template-columns: repeat(2, 1fr); }
+      .hiw-grid    { grid-template-columns: 1fr; gap: 40px; border: none; }
+      .hiw-step    { margin-left: 0; padding: 0; border: none; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-mobile-btn { display: flex; }
+
+      .hero-content { padding: 0 24px 80px; }
+      .hero-stats { display: none; }
+      .hero-headline { font-size: 64px; }
+
+      .journey-sec, .coaches-sec, .disciplines-sec, .hiw-sec, .proof-strip, .cta-sec { padding: 72px 24px; }
+      .sh-row { flex-direction: column; gap: 20px; }
+      .sh-desc { text-align: left; }
+
+      .levels-row, .coaches-grid, .disc-grid, .proof-grid { grid-template-columns: 1fr; }
+
+      .cta-content { padding: 64px 24px; }
+      .cta-title { font-size: 52px; }
+
+      footer { padding: 56px 24px 36px; }
+      .ft-top { flex-direction: column; gap: 40px; }
+      .ft-nav-cols { gap: 40px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  NAVIGATION                          ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">CREX<span>&nbsp;ACADEMY</span></a>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Coaches</a></li>
+      <li><a href="#">Training</a></li>
+      <li><a href="#">Fitness</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+    <a href="#" class="nav-cta">Start for Free</a>
+
+    <div class="nav-mobile-btn" id="mobileBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  HERO                                ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-gradient"></div>
+    <div class="hero-accent-bar"></div>
+
+    <div class="hero-content">
+      <div class="hero-tag">
+        <div class="hero-tag-line"></div>
+        <span>Global Cricket Coaching Platform</span>
+      </div>
+
+      <h1 class="hero-headline">
+        Coached<br>
+        by the<br>
+        <em>Best.</em>
+      </h1>
+
+      <p class="hero-sub">
+        Expert-led cricket coaching for every level — from your first net session
+        to match-ready excellence. Taught by coaches who've played at the highest level.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#" class="btn-y">
+          Begin Your Journey
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#" class="btn-ghost">Explore Coaches</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hstat-num" data-target="50">0</span>
+        <span class="hstat-lbl">Expert Coaches</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hstat-num" data-target="200">0</span>
+        <span class="hstat-lbl">Video Lessons</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hstat-num" data-target="12000">0</span>
+        <span class="hstat-lbl">Players Worldwide</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hstat-num" data-target="30">0</span>
+        <span class="hstat-lbl">Countries</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  MARQUEE                             ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <div class="marquee-strip">
+    <div class="marquee-track" id="marqueeTrack">
+      <!-- Items duplicated in JS for seamless loop -->
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  YOUR COACHING JOURNEY               ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <section class="journey-sec">
+    <div class="sh-row reveal">
+      <div>
+        <div class="eyebrow">
+          <div class="eyebrow-pip"></div>
+          <span class="eyebrow-txt">Gamified Coaching Path</span>
+        </div>
+        <h2 class="sec-title wh" style="font-size: clamp(40px, 5vw, 64px);">Your Cricket<br>Journey</h2>
+      </div>
+      <p class="sh-desc wh">From first drills to professional refinement — progress through structured coach-designed levels at your own pace.</p>
+    </div>
+
+    <div class="levels-row">
+      <div class="lv-card active reveal" data-delay="0">
+        <div class="lv-num">01</div>
+        <div class="lv-chip">
+          <div class="lv-chip-dot"></div>
+          <span>Active Level</span>
+        </div>
+        <div class="lv-icon">🏏</div>
+        <div class="lv-name">Rookie</div>
+        <p class="lv-desc">Build a solid foundation. Grip, stance, basic footwork, and the fundamentals of batting and bowling.</p>
+        <div class="lv-meta">
+          <div class="lv-meta-item">
+            <span class="lv-meta-val">24</span>
+            <span class="lv-meta-key">Lessons</span>
+          </div>
+          <div class="lv-meta-item">
+            <span class="lv-meta-val">8h</span>
+            <span class="lv-meta-key">Content</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lv-card reveal" data-delay="80">
+        <div class="lv-num">02</div>
+        <div class="lv-chip">
+          <div class="lv-chip-dot"></div>
+          <span>Unlock Next</span>
+        </div>
+        <div class="lv-icon">⚡</div>
+        <div class="lv-name">Club</div>
+        <p class="lv-desc">Develop match awareness, shot selection, bowling variations, and tactical field placement understanding.</p>
+        <div class="lv-meta">
+          <div class="lv-meta-item">
+            <span class="lv-meta-val">36</span>
+            <span class="lv-meta-key">Lessons</span>
+          </div>
+          <div class="lv-meta-item">
+            <span class="lv-meta-val">14h</span>
+            <span class="lv-meta-key">Content</span>
+          </div>
+          <div class="lv-lock">🔒</div>
+        </div>
+      </div>
+
+      <div class="lv-card reveal" data-delay="160">
+        <div class="lv-num">03</div>
+        <div class="lv-chip">
+          <div class="lv-chip-dot"></div>
+          <span>Locked</span>
+        </div>
+        <div class="lv-icon">🔥</div>
+        <div class="lv-name">Elite</div>
+        <p class="lv-desc">Advanced technique, pressure-play decision-making, and the mental skills that separate good from great.</p>
+        <div class="lv-meta">
+          <div class="lv-meta-item">
+            <span class="lv-meta-val">48</span>
+            <span class="lv-meta-key">Lessons</span>
+          </div>
+          <div class="lv-meta-item">
+            <span class="lv-meta-val">20h</span>
+            <span class="lv-meta-key">Content</span>
+          </div>
+          <div class="lv-lock">🔒</div>
+        </div>
+      </div>
+
+      <div class="lv-card reveal" data-delay="240">
+        <div class="lv-num">04</div>
+        <div class="lv-chip">
+          <div class="lv-chip-dot"></div>
+          <span>Locked</span>
+        </div>
+        <div class="lv-icon">👑</div>
+        <div class="lv-name">Pro</div>
+        <p class="lv-desc">The professional edge — video analysis, personal coach reviews, and high-intensity match simulations.</p>
+        <div class="lv-meta">
+          <div class="lv-meta-item">
+            <span class="lv-meta-val">60</span>
+            <span class="lv-meta-key">Lessons</span>
+          </div>
+          <div class="lv-meta-item">
+            <span class="lv-meta-val">28h</span>
+            <span class="lv-meta-key">Content</span>
+          </div>
+          <div class="lv-lock">🔒</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  COACHES                             ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <section class="coaches-sec">
+    <div class="sh-row reveal">
+      <div>
+        <div class="eyebrow">
+          <div class="eyebrow-pip dark"></div>
+          <span class="eyebrow-txt dark">Featured Coaches</span>
+        </div>
+        <h2 class="sec-title bk" style="font-size: clamp(40px, 5vw, 64px);">Learn from the<br>Very Best</h2>
+      </div>
+      <p class="sh-desc bk">Coaches who've played at Test, ODI, and T20I level. Real experience, structured into lessons built for you.</p>
+    </div>
+
+    <div class="coaches-grid">
+      <div class="coach-card reveal" data-delay="0">
+        <div class="coach-img">
+          <img src="https://randomuser.me/api/portraits/men/41.jpg" alt="Arjun Rao" loading="lazy">
+          <div class="coach-img-overlay"></div>
+          <div class="coach-country">India</div>
+          <div class="coach-xp">
+            <div class="coach-xp-dot"></div>
+            <span>14 Years Experience</span>
+          </div>
+        </div>
+        <div class="coach-body">
+          <div class="coach-name">Arjun Rao</div>
+          <div class="coach-role"><strong>Batting</strong> · Opening &amp; Middle Order</div>
+        </div>
+      </div>
+
+      <div class="coach-card reveal" data-delay="100">
+        <div class="coach-img">
+          <img src="https://randomuser.me/api/portraits/men/72.jpg" alt="James Caldwell" loading="lazy">
+          <div class="coach-img-overlay"></div>
+          <div class="coach-country">Australia</div>
+          <div class="coach-xp">
+            <div class="coach-xp-dot"></div>
+            <span>18 Years Experience</span>
+          </div>
+        </div>
+        <div class="coach-body">
+          <div class="coach-name">James Caldwell</div>
+          <div class="coach-role"><strong>Pace Bowling</strong> · Swing &amp; Seam</div>
+        </div>
+      </div>
+
+      <div class="coach-card reveal" data-delay="200">
+        <div class="coach-img">
+          <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Sarah Mitchell" loading="lazy">
+          <div class="coach-img-overlay"></div>
+          <div class="coach-country">England</div>
+          <div class="coach-xp">
+            <div class="coach-xp-dot"></div>
+            <span>11 Years Experience</span>
+          </div>
+        </div>
+        <div class="coach-body">
+          <div class="coach-name">Sarah Mitchell</div>
+          <div class="coach-role"><strong>Spin &amp; Fielding</strong> · Mental Skills</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center;" class="reveal">
+      <a href="#" class="btn-y" style="background: var(--bk); color: white; display: inline-flex;">
+        Meet All Coaches
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  DISCIPLINES                         ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <section class="disciplines-sec">
+    <div class="sh-row reveal">
+      <div>
+        <div class="eyebrow">
+          <div class="eyebrow-pip dark"></div>
+          <span class="eyebrow-txt dark">What You'll Learn</span>
+        </div>
+        <h2 class="sec-title bk" style="font-size: clamp(40px, 5vw, 64px);">Master Every<br>Discipline</h2>
+      </div>
+      <p class="sh-desc bk">Every facet of cricket — broken down and taught by specialists who've made it their life's work.</p>
+    </div>
+
+    <div class="disc-grid">
+      <div class="disc-card reveal" data-delay="0">
+        <div class="disc-bg" style="background-image: url('https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=700&q=80');"></div>
+        <div class="disc-overlay"></div>
+        <div class="disc-content">
+          <div class="disc-icon-box">🏏</div>
+          <div class="disc-name">Batting</div>
+          <div class="disc-count">48 Lessons</div>
+        </div>
+        <div class="disc-arrow">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M3 13L13 3M13 3H5M13 3V11" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="disc-card reveal" data-delay="80">
+        <div class="disc-bg" style="background-image: url('https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?w=700&q=80');"></div>
+        <div class="disc-overlay"></div>
+        <div class="disc-content">
+          <div class="disc-icon-box">🎯</div>
+          <div class="disc-name">Bowling</div>
+          <div class="disc-count">52 Lessons</div>
+        </div>
+        <div class="disc-arrow">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M3 13L13 3M13 3H5M13 3V11" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="disc-card reveal" data-delay="160">
+        <div class="disc-bg" style="background-image: url('https://images.unsplash.com/photo-1540747913346-19212a729e36?w=700&q=80');"></div>
+        <div class="disc-overlay"></div>
+        <div class="disc-content">
+          <div class="disc-icon-box">🧤</div>
+          <div class="disc-name">Fielding</div>
+          <div class="disc-count">30 Lessons</div>
+        </div>
+        <div class="disc-arrow">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M3 13L13 3M13 3H5M13 3V11" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="disc-card reveal" data-delay="240">
+        <div class="disc-bg" style="background: linear-gradient(160deg, #1c1c1c, #303030); background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80');"></div>
+        <div class="disc-overlay"></div>
+        <div class="disc-content">
+          <div class="disc-icon-box">🥅</div>
+          <div class="disc-name">Wicket Keeping</div>
+          <div class="disc-count">24 Lessons</div>
+        </div>
+        <div class="disc-arrow">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M3 13L13 3M13 3H5M13 3V11" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  HOW IT WORKS                        ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <section class="hiw-sec">
+    <div class="sh-row reveal" style="margin-bottom: 0;">
+      <div>
+        <div class="eyebrow">
+          <div class="eyebrow-pip mid"></div>
+          <span class="eyebrow-txt mid">Simple Process</span>
+        </div>
+        <h2 class="sec-title bk" style="font-size: clamp(40px, 5vw, 64px);">How CREX<br>Works</h2>
+      </div>
+    </div>
+
+    <div class="hiw-grid reveal">
+      <div class="hiw-step">
+        <div class="hiw-num">01</div>
+        <div class="hiw-icon">📋</div>
+        <div class="hiw-title">Assess Your Level</div>
+        <p class="hiw-body">Answer a short skills questionnaire and get placed in the right coaching tier. Your journey starts exactly where you are — no wasted time on content you've already mastered.</p>
+      </div>
+
+      <div class="hiw-step">
+        <div class="hiw-num">02</div>
+        <div class="hiw-icon">🎬</div>
+        <div class="hiw-title">Learn &amp; Earn XP</div>
+        <p class="hiw-body">Watch expert video lessons, complete practice drills, and pass checkpoints. Earn XP with every lesson. When you've hit the threshold, the next level unlocks — automatically.</p>
+      </div>
+
+      <div class="hiw-step">
+        <div class="hiw-num">03</div>
+        <div class="hiw-icon">🏆</div>
+        <div class="hiw-title">Play Better Cricket</div>
+        <p class="hiw-body">Take what you've learned to the nets, the ground, and the match. Real, measurable improvement — whether you play for fun or compete seriously.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  PROOF STRIP                         ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <section class="proof-strip">
+    <div class="proof-grid reveal">
+      <div class="proof-item">
+        <div class="proof-val">50<span>+</span></div>
+        <div class="proof-lbl">Expert coaches from international cricket — Test, ODI &amp; T20I alumni</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-val">200<span>+</span></div>
+        <div class="proof-lbl">Video lessons across batting, bowling, fielding &amp; keeping</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-val">12k<span>+</span></div>
+        <div class="proof-lbl">Players actively training across four skill levels</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-val">30<span>+</span></div>
+        <div class="proof-lbl">Countries represented — from Mumbai to Manchester</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  CTA                                 ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <section class="cta-sec">
+    <div class="cta-bg"></div>
+    <div class="cta-overlay"></div>
+    <div class="cta-content reveal">
+      <h2 class="cta-title">
+        Ready to<br>
+        <em>Elevate</em><br>
+        Your Game?
+      </h2>
+      <p class="cta-body">
+        Join 12,000+ players from 30 countries training on CREX. Cancel anytime. Start with a 7-day free trial — no card required.
+      </p>
+      <div class="cta-btns">
+        <a href="#" class="btn-wh">Start Free Trial</a>
+        <a href="#" class="btn-bdr">View Pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  FOOTER                              ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <footer>
+    <div class="ft-top">
+      <div class="ft-brand">
+        <div class="ft-logo">CREX<span>&nbsp;ACADEMY</span></div>
+        <div class="ft-tagline">Cricket. Coached. Everywhere.</div>
+      </div>
+
+      <div class="ft-nav-cols">
+        <div class="ft-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Meet Our Coaches</a></li>
+            <li><a href="#">Training Levels</a></li>
+            <li><a href="#">Fitness Fundamentals</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About CREX</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft-bottom">
+      <div class="ft-copy">© 2025 CREX Academy. All rights reserved.</div>
+      <div class="ft-social">
+        <a href="#" class="social-btn" aria-label="Twitter/X">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.736-8.849L2.132 2.25h6.846l4.26 5.633 5.006-5.633Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="Instagram">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="YouTube">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="black"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="LinkedIn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  JAVASCRIPT                          ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <script>
+    // ── Nav scroll behaviour ──────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ── Hero background load ──────────────────
+    const heroBg = document.getElementById('heroBg');
+    const hImg = new Image();
+    hImg.onload = () => heroBg.classList.add('loaded');
+    hImg.src = 'https://images.unsplash.com/photo-1540747913346-19212a729e36?w=1920&q=85';
+
+    // ── Hero stat counter animation ───────────
+    function animateCounter(el, target, suffix = '') {
+      const isK = target >= 1000;
+      const displayTarget = isK ? Math.floor(target / 1000) : target;
+      const displaySuffix = isK ? 'k+' : '+';
+      let start = null;
+      const duration = 1800;
+
+      function step(ts) {
+        if (!start) start = ts;
+        const progress = Math.min((ts - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        const val = Math.floor(eased * displayTarget);
+        el.textContent = val + (progress >= 1 ? displaySuffix : '');
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // Trigger counters after 1.5s (after hero animations settle)
+    setTimeout(() => {
+      document.querySelectorAll('.hstat-num[data-target]').forEach(el => {
+        animateCounter(el, parseInt(el.dataset.target));
+      });
+    }, 1500);
+
+    // ── Marquee content ───────────────────────
+    const marqueeItems = [
+      'Batting Fundamentals', 'Pace Bowling', 'Spin Mastery',
+      'Fielding & Fitness', 'Mental Game', 'Wicket Keeping',
+      'India · Australia · England · South Africa · West Indies · New Zealand · Sri Lanka · Pakistan',
+      'Rookie · Club · Elite · Pro'
+    ];
+
+    const track = document.getElementById('marqueeTrack');
+    const doubled = [...marqueeItems, ...marqueeItems];
+    doubled.forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'marquee-item';
+      el.innerHTML = `<div class="dot"></div><span>${item}</span>`;
+      track.appendChild(el);
+    });
+
+    // ── Scroll reveal ─────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = parseInt(entry.target.dataset.delay) || 0;
+          setTimeout(() => entry.target.classList.add('vis'), delay);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ── Level card interaction ────────────────
+    document.querySelectorAll('.lv-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.lv-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+      });
+    });
+
+    // ── Mobile menu toggle ────────────────────
+    document.getElementById('mobileBtn').addEventListener('click', () => {
+      // Simplified — in full build this opens a drawer
+      alert('Navigation menu — full mobile drawer in next build iteration.');
+    });
+
+    // ── Discipline card subtle parallax ───────
+    document.querySelectorAll('.disc-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const xPct = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+        const yPct = ((e.clientY - rect.top)  / rect.height - 0.5) * 10;
+        const bg = card.querySelector('.disc-bg');
+        bg.style.transform = `scale(1.1) translate(${xPct * 0.3}px, ${yPct * 0.3}px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        const bg = card.querySelector('.disc-bg');
+        bg.style.transform = '';
+      });
+    });
+  </script>
+</body>
+</html>
